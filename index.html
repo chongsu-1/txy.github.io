@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>田翔宇 | 个人学术主页</title>
+<meta name="description" content="田翔宇的个人学术主页 - 大连海事大学卓越工程师学院工程博士研究生（拟录取），交通运输（人工智能方向），与中交三航院联合培养。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c81'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23ffffff' font-family='serif'%3E%E7%94%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --brand: #0f4c81;
+    --brand-deep: #0a3560;
+    --brand-soft: #eaf2fa;
+    --accent: #1f7fd2;
+    --gold: #b8860b;
+    --gold-soft: #fdf6e3;
+    --ink: #1e293b;
+    --muted: #5b6b7f;
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --border: #e3e9f0;
+    --radius: 16px;
+    --shadow-sm: 0 1px 2px rgba(15, 42, 74, 0.06), 0 1px 3px rgba(15, 42, 74, 0.08);
+    --shadow-md: 0 8px 24px rgba(15, 42, 74, 0.10);
+    --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+    --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 顶部导航 ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 24px;
+    height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .nav-brand {
+    font-weight: 700; font-size: 17px; color: var(--brand-deep);
+    display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  }
+  .nav-brand .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--brand));
+    box-shadow: 0 0 0 4px var(--brand-soft);
+  }
+  .nav-links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    color: var(--muted); font-size: 14.5px; padding: 8px 12px; border-radius: 8px; white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--brand); background: var(--brand-soft); text-decoration: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    color: #fff;
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(74, 158, 222, 0.55), transparent 60%),
+      radial-gradient(700px 380px at 8% 110%, rgba(24, 96, 160, 0.55), transparent 60%),
+      linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 55%, #15619f 100%);
+    padding: 88px 0 72px;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1.5px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 90%);
+  }
+  .hero .container { position: relative; z-index: 1; }
+  .hero-top { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .avatar {
+    width: 108px; height: 108px; border-radius: 28px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    font-family: var(--font-serif); font-size: 52px; font-weight: 700;
+    color: var(--brand-deep);
+    background: linear-gradient(145deg, #ffffff, #d9e9f7);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255,255,255,0.7);
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 6vw, 56px);
+    letter-spacing: 0.08em;
+    line-height: 1.15;
+  }
+  .hero-sub { margin-top: 6px; font-size: 17px; color: #dcebfa; }
+  .hero-chips { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13.5px; padding: 7px 14px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(4px);
+  }
+  .chip svg { width: 15px; height: 15px; opacity: 0.9; }
+  .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14.5px; font-weight: 600; padding: 11px 22px; border-radius: 10px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-primary { background: #fff; color: var(--brand-deep); box-shadow: var(--shadow-md); }
+  .btn-primary:hover { transform: translateY(-2px); text-decoration: none; }
+  .btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,0.45); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); text-decoration: none; }
+
+  .stats {
+    margin-top: 48px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .stat {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px; padding: 18px 16px; text-align: center;
+    backdrop-filter: blur(4px);
+  }
+  .stat b { display: block; font-family: var(--font-serif); font-size: 28px; line-height: 1.2; }
+  .stat span { font-size: 13px; color: #cfe2f5; }
+
+  /* ---------- 通用区块 ---------- */
+  section { padding: 76px 0; }
+  .section-head { max-width: 760px; margin-bottom: 42px; }
+  .section-head .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .section-head h2 { font-family: var(--font-serif); font-size: clamp(26px, 4vw, 34px); color: var(--brand-deep); }
+  .section-head p { margin-top: 10px; color: var(--muted); font-size: 15.5px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ---------- 关于我 ---------- */
+  #about { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: start; }
+  .about-text p + p { margin-top: 14px; }
+  .about-text strong { color: var(--brand-deep); }
+  .highlights { display: grid; gap: 14px; }
+  .highlight {
+    display: flex; gap: 14px; padding: 16px 18px; border-radius: 14px;
+    background: var(--brand-soft); border: 1px solid #d6e6f5;
+  }
+  .highlight svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--brand); margin-top: 3px; }
+  .highlight b { display: block; color: var(--brand-deep); font-size: 15px; }
+  .highlight span { font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- 教育背景 ---------- */
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px;
+    width: 2px; background: linear-gradient(to bottom, var(--accent), var(--border));
+  }
+  .tl-item { position: relative; padding: 0 0 38px 22px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -26px; top: 7px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--surface); border: 4px solid var(--accent);
+    box-shadow: 0 0 0 3px var(--brand-soft);
+  }
+  .tl-item h3 { font-size: 18px; color: var(--brand-deep); }
+  .tl-item .tl-meta { font-size: 13.5px; color: var(--muted); margin: 4px 0 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .tl-item .tl-meta svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
+  .tl-body { display: grid; gap: 10px; }
+  .tl-line { font-size: 14.5px; color: var(--ink); }
+  .tl-line svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 6px; color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 12.5px; padding: 4px 11px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand-deep); border: 1px solid #d6e6f5;
+  }
+  .tag.gold { background: var(--gold-soft); color: #7a5a08; border-color: #efdfae; }
+
+  /* ---------- 研究方向 ---------- */
+  .interests-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .interest {
+    padding: 24px; display: flex; gap: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .interest:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .interest .ic {
+    width: 46px; height: 46px; flex: 0 0 auto; border-radius: 12px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--brand-soft), #e5f0fb);
+    color: var(--brand);
+  }
+  .interest .ic svg { width: 22px; height: 22px; }
+  .interest h3 { font-size: 16.5px; color: var(--brand-deep); }
+  .interest p { font-size: 14px; color: var(--muted); margin-top: 5px; }
+
+  /* ---------- 论文 ---------- */
+  #publications { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .pub {
+    padding: 26px; display: flex; gap: 20px; align-items: flex-start;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .pub:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .pub-num {
+    flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px;
+    display: grid; place-items: center;
+    font-family: var(--font-serif); font-weight: 700; font-size: 17px; color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--brand));
+  }
+  .pub h3 { font-size: 16.5px; color: var(--brand-deep); line-height: 1.5; }
+  .pub .pub-meta { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+  .pub .pub-note { font-size: 13.5px; color: var(--ink); margin-top: 10px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 12px; font-size: 13px; font-weight: 600;
+    padding: 5px 13px; border-radius: 999px;
+    background: #e9f7ef; color: #16794a; border: 1px solid #bfe6d0;
+  }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #1fa35c; }
+
+  /* ---------- 项目 ---------- */
+  .projects { display: grid; gap: 22px; }
+  .project { padding: 28px; transition: box-shadow 0.2s ease, transform 0.2s ease; }
+  .project:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .project-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .project h3 { font-size: 17.5px; color: var(--brand-deep); line-height: 1.5; }
+  .badge {
+    flex: 0 0 auto; font-size: 12.5px; font-weight: 600;
+    padding: 5px 13px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand-deep); border: 1px solid #d6e6f5;
+  }
+  .badge.leader { background: var(--gold-soft); color: #7a5a08; border-color: #efdfae; }
+  .project-meta { font-size: 13.5px; color: var(--muted); margin: 6px 0 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .project-meta svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
+  .project p { font-size: 14.5px; }
+  .project p + p { margin-top: 10px; }
+  .project p b { color: var(--brand-deep); }
+  .result {
+    margin-top: 14px; padding: 12px 16px; border-radius: 12px;
+    background: #f0f7ff; border: 1px solid #d4e6f7;
+    font-size: 13.5px; color: var(--brand-deep);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .result svg { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 2px; color: var(--accent); }
+
+  /* ---------- 获奖 ---------- */
+  .awards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .award { padding: 20px 22px; display: flex; gap: 16px; align-items: flex-start; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .award:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .award .trophy {
+    width: 40px; height: 40px; flex: 0 0 auto; border-radius: 11px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--gold-soft), #fbf1d2); color: var(--gold);
+  }
+  .award .trophy svg { width: 20px; height: 20px; }
+  .award h3 { font-size: 15.5px; color: var(--ink); line-height: 1.45; }
+  .award .award-meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .award .level {
+    display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600;
+    padding: 3px 11px; border-radius: 999px;
+  }
+  .level.national { background: var(--gold-soft); color: #8a6509; border: 1px solid #ecd79b; }
+  .level.province { background: var(--brand-soft); color: var(--brand-deep); border: 1px solid #d6e6f5; }
+  .level.school { background: #f1f3f6; color: #48566a; border: 1px solid #e0e5ec; }
+
+  /* ---------- 联系 ---------- */
+  #contact { background: var(--surface); border-top: 1px solid var(--border); }
+  .contact-card {
+    max-width: 720px; margin: 0 auto; padding: 34px;
+    text-align: center; border: 1px solid var(--border);
+    border-radius: 22px; box-shadow: var(--shadow-md);
+    background:
+      radial-gradient(420px 200px at 50% -40px, rgba(31, 127, 210, 0.08), transparent 70%),
+      var(--surface);
+  }
+  .contact-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+  .contact-item { padding: 8px 4px; }
+  .contact-item .ci-ic {
+    width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--brand-soft); color: var(--brand);
+  }
+  .contact-item .ci-ic svg { width: 20px; height: 20px; }
+  .contact-item b { display: block; font-size: 14px; color: var(--brand-deep); }
+  .contact-item a { font-size: 13.5px; color: var(--muted); }
+  .contact-item span { font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- 页脚 ---------- */
+  footer { padding: 30px 0 46px; background: var(--brand-deep); color: #b9d2ea; text-align: center; font-size: 13px; }
+  footer a { color: #e7f1fb; }
+
+  /* ---------- 返回顶部 ---------- */
+  #toTop {
+    position: fixed; right: 22px; bottom: 22px; z-index: 60;
+    width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--brand); color: #fff; box-shadow: var(--shadow-md);
+    display: grid; place-items: center; opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  #toTop.show { opacity: 1; pointer-events: auto; }
+  #toTop:hover { transform: translateY(-3px); }
+  #toTop svg { width: 20px; height: 20px; }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 900px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; }
+    .interests-grid { grid-template-columns: 1fr; }
+    .awards-grid { grid-template-columns: 1fr; }
+    .contact-items { grid-template-columns: 1fr; gap: 18px; }
+    section { padding: 60px 0; }
+  }
+  @media (max-width: 560px) {
+    .hero { padding: 64px 0 56px; }
+    .hero-top { gap: 18px; }
+    .avatar { width: 84px; height: 84px; font-size: 40px; border-radius: 22px; }
+    .hero-actions .btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="页面导航">
+  <div class="nav-inner">
+    <div class="nav-brand"><span class="dot"></span>田翔宇</div>
+    <div class="nav-links">
+      <a href="#about">关于我</a>
+      <a href="#education">教育背景</a>
+      <a href="#interests">研究方向</a>
+      <a href="#publications">科研成果</a>
+      <a href="#projects">科研项目</a>
+      <a href="#awards">获奖荣誉</a>
+      <a href="#contact">联系方式</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-top">
+      <!-- 如需要可把下面这行替换为个人照片：
+           <img class="avatar" src="photo.jpg" alt="田翔宇照片" style="object-fit:cover;"> -->
+      <div class="avatar" aria-hidden="true">田</div>
+      <div>
+        <h1>田翔宇</h1>
+        <div class="hero-sub">工程博士研究生（拟录取）· 交通运输（人工智能方向）</div>
+        <div class="hero-chips">
+          <span class="chip">大连海事大学 · 卓越工程师学院</span>
+          <span class="chip">与中交三航院联合培养</span>
+          <span class="chip">数学建模 · 机器学习 · 数据分析</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:tianxiangyu7925@163.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
+            联系我
+          </a>
+          <a class="btn btn-ghost" href="#publications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            查看科研成果
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>1</b><span>一作论文（EI / Scopus 录用）</span></div>
+      <div class="stat"><b>2</b><span>国家级竞赛奖项</span></div>
+      <div class="stat"><b>4</b><span>省级一等奖</span></div>
+      <div class="stat"><b>2</b><span>奖学金</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">About</span>
+        <h2>关于我</h2>
+        <p>一名从数学出发、走向人工智能的准工程博士。</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>田翔宇，山东临沂人，本科就读于<strong>大连海事大学（211）理学院数学与应用数学专业</strong>，GPA 3.7/5.0，专业排名 6/29。现已保研至<strong>大连海事大学卓越工程师学院交通运输专业人工智能方向</strong>，攻读工程博士学位，由<strong>中交三航院（中交第三航务工程勘察设计院有限公司）</strong>联合培养。</p>
+          <p>本科期间，我围绕<strong>机器学习、数学建模与数据分析</strong>开展了多项研究：以一作身份完成遗传算法优化 BP 神经网络在图书馆能耗预测中的应用研究（论文已被国际学术会议录用，EI / Scopus 收录）；主持国家级项目，用几何建模与数值算法解决"板凳龙"运动参数优化问题，获全国大学生数学建模竞赛国家级二等奖；主持粮食生产韧性研究，获全国大学生统计建模竞赛国家级三等奖。</p>
+          <p>我熟悉数据处理、统计建模与算法实现，具备扎实的数学功底和严谨的科研态度，期待在智慧交通与港航智能化领域继续深耕。</p>
+        </div>
+        <div class="highlights reveal">
+          <div class="highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            <div>
+              <b>博士阶段</b>
+              <span>大连海事大学 · 卓越工程师学院<br>交通运输（人工智能方向）· 与中交三航院联培</span>
+            </div>
+          </div>
+          <div class="highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <div>
+              <b>英语能力</b>
+              <span>CET-6 484 · 可阅读与撰写英文学术论文</span>
+            </div>
+          </div>
+          <div class="highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <div>
+              <b>专业技能</b>
+              <span>R · C · MATLAB · Origin · PS · 计算机二级</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Education</span>
+        <h2>教育背景</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <h3>大连海事大学 · 卓越工程师学院</h3>
+          <div class="tl-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026.09（预计）— 至今</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>工程博士（专业学位）</span>
+          </div>
+          <div class="tl-body">
+            <div class="tl-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>专业：交通运输 · 人工智能方向</div>
+            <div class="tl-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg>联合培养单位：中交三航院（中交第三航务工程勘察设计院有限公司）</div>
+            <div class="tags">
+              <span class="tag">拟录取 · 保研</span>
+              <span class="tag">智慧交通与港航智能化</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <h3>大连海事大学（211）· 理学院</h3>
+          <div class="tl-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2022.09 — 2026.06</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>理学学士 · 数学与应用数学</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>GPA 3.7 / 5.0 · 排名 6 / 29</span>
+          </div>
+          <div class="tl-body">
+            <div class="tl-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>主修课程：数值分析（98）、MATLAB 数学软件与实验（96）、离散数学（95）、运筹学（95）、应用统计软件 R 语言（94）、数据结构（93）、时间序列分析（93）、C++ 程序设计（93）、数学分析、高等代数</div>
+            <div class="tl-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>英语：CET-6 484</div>
+            <div class="tags">
+              <span class="tag">R 语言</span>
+              <span class="tag">C 语言</span>
+              <span class="tag">MATLAB</span>
+              <span class="tag">Origin</span>
+              <span class="tag">PS</span>
+              <span class="tag gold">计算机二级</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Research Interests</span>
+        <h2>研究方向</h2>
+        <p>以数学建模与机器学习为基础，面向智慧交通与港航智能化开展研究。</p>
+      </div>
+      <div class="interests-grid">
+        <div class="card interest reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg></div>
+          <div>
+            <h3>机器学习与智能算法</h3>
+            <p>遗传算法优化神经网络、BP / RBF 等模型在预测与回归问题中的应用与改进。</p>
+          </div>
+        </div>
+        <div class="card interest reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8"></path><path d="M14 7h6v6"></path></svg></div>
+          <div>
+            <h3>数学建模与优化</h3>
+            <p>几何建模、数值算法、路径规划与多目标优化问题的建模求解。</p>
+          </div>
+        </div>
+        <div class="card interest reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+          <div>
+            <h3>数据分析与统计建模</h3>
+            <p>熵权 TOPSIS、核密度估计、空间统计（莫兰指数）与时间序列预测。</p>
+          </div>
+        </div>
+        <div class="card interest reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M5 17a3 3 0 0 1 0-6h10a3 3 0 0 1 0 6H9a3 3 0 0 1 0-6V9a5 5 0 0 1 5-5"></path></svg></div>
+          <div>
+            <h3>人工智能 × 交通运输</h3>
+            <p>面向港口、航运与交通场景的智能预测、状态评估与辅助决策（博士阶段方向）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Publications</span>
+        <h2>科研成果</h2>
+        <p>已发表 / 录用论文。</p>
+      </div>
+      <div class="card pub reveal">
+        <div class="pub-num">1</div>
+        <div>
+          <h3>Application of Genetic Algorithm-Optimized Backpropagation Network in Library Energy Consumption Prediction</h3>
+          <div class="pub-meta">田翔宇（第一作者）· 2024.02 — 2024.09</div>
+          <div class="pub-note">
+            针对传统 BP 神经网络初始参数随机、易陷入局部最优导致能耗预测精度不足的问题，采用遗传算法优化 BP 网络初始权值与阈值（GA-BP），以工作时间、湿度、最高温度、人员密度、太阳辐射为指标构建预测模型，并与朴素 BP、正则化 RBF、广义 RBF 网络对比，在测试样本仿真误差（0.1724）与相对误差（0.0041）等指标上显著优于参考模型。
+          </div>
+          <span class="status">已录用 · 第二届机器学习与智能计算国际学术会议（EI / Scopus 收录）</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Projects</span>
+        <h2>科研项目</h2>
+        <p>本科期间主持或参与的主要科研项目。</p>
+      </div>
+      <div class="projects">
+        <div class="card project reveal">
+          <div class="project-head">
+            <h3>遗传算法优化 BP 神经网络在图书馆能耗预测中的应用</h3>
+            <span class="badge">第一作者 · 论文</span>
+          </div>
+          <div class="project-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2024.02 — 2024.09</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>机器学习 · 能耗预测</span>
+          </div>
+          <p><b>研究内容：</b>能耗预测对建筑节能减排至关重要，但传统模型处理非线性问题存在局限。通过遗传算法优化 BP 神经网络，提高模型泛化能力与预测精度。</p>
+          <p><b>主要工作：</b>选取广西某高校图书馆 30 组数据（20 组训练、10 组测试），经归一化处理后构建 GA-BP 模型，并与朴素 BP、正则化 RBF、广义 RBF 神经网络进行对比。</p>
+          <div class="result">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>论文已被第二届机器学习与智能计算国际学术会议录用，将被 EI、Scopus 收录。</span>
+          </div>
+        </div>
+
+        <div class="card project reveal">
+          <div class="project-head">
+            <h3>基于几何分析与迭代优化的"板凳龙"运动参数建模研究</h3>
+            <span class="badge leader">项目负责人 · 国家级</span>
+          </div>
+          <div class="project-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2024.09 — 2024.12</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>几何建模 · 数值算法</span>
+          </div>
+          <p><b>研究内容：</b>针对浙闽地区传统民俗"板凳龙"沿等距螺线盘入盘出时的多节点运动参数（位置、速度）、路径螺距优化及碰撞规避问题，通过几何建模与数值算法实现精准求解与优化。</p>
+          <p><b>主要工作：</b>基于 223 节板凳的结构参数（龙头板长 341cm、龙身板长 220cm 等）构建多模型体系：曲线积分结合迭代算法推导节点位置与速度；平面几何与叉乘判据构建碰撞模型，确定盘入终止时刻 412s；二分法迭代求得最小螺距 0.450m；证明调头路径唯一性并离散化求解；单目标优化求得龙头最大速度 1.482m/s（各节点速度不超过 2m/s）。</p>
+          <div class="result">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+            <span>获 2024 年高教社杯全国大学生数学建模竞赛国家级二等奖，及辽宁赛区省级一等奖。</span>
+          </div>
+        </div>
+
+        <div class="card project reveal">
+          <div class="project-head">
+            <h3>从"粮食安全"到"食物安全"：大食物观背景下我国粮食生产韧性研究</h3>
+            <span class="badge leader">项目负责人 · 国家级</span>
+          </div>
+          <div class="project-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2025.03 — 2025.04</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>统计建模 · 时空分析</span>
+          </div>
+          <p><b>研究内容：</b>在大食物观背景下，测度我国粮食生产韧性水平，分析其时空演进特征、制约因素与未来趋势，为构建更高层次的国家食物安全保障体系提供支撑。</p>
+          <p><b>主要工作：</b>构建"抵抗—适应—变革"三维指标体系，采用熵权 TOPSIS 测算 2011—2022 年 30 个省份的韧性指数（全国水平由 0.434 升至 0.511）；引入核密度估计与莫兰指数分析时空演进；通过障碍度模型识别适应能力为核心制约因素，并利用 BP 神经网络预测 2023—2027 年全国韧性持续提升。</p>
+          <div class="result">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+            <span>获 2025 年全国大学生统计建模竞赛国家级三等奖，及辽宁赛区省级一等奖。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="awards">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Awards</span>
+        <h2>获奖荣誉</h2>
+      </div>
+      <div class="awards-grid">
+        <div class="card award reveal">
+          <div class="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg></div>
+          <div>
+            <h3>高教社杯全国大学生数学建模竞赛</h3>
+            <div class="award-meta">国家级二等奖 · 2024.11</div>
+            <span class="level national">国家级</span>
+          </div>
+        </div>
+        <div class="card award reveal">
+          <div class="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg></div>
+          <div>
+            <h3>全国大学生统计建模竞赛</h3>
+            <div class="award-meta">国家级三等奖（辽宁赛区省级一等奖）· 2025</div>
+            <span class="level national">国家级</span>
+          </div>
+        </div>
+        <div class="card award reveal">
+          <div class="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg></div>
+          <div>
+            <h3>全国大学生数学建模竞赛（辽宁赛区）</h3>
+            <div class="award-meta">省级一等奖 · 2024.11</div>
+            <span class="level province">省级</span>
+          </div>
+        </div>
+        <div class="card award reveal">
+          <div class="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg></div>
+          <div>
+            <h3>全国大学生统计建模竞赛</h3>
+            <div class="award-meta">省级一等奖 · 2024.05</div>
+            <span class="level province">省级</span>
+          </div>
+        </div>
+        <div class="card award reveal">
+          <div class="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg></div>
+          <div>
+            <h3>辽宁省统计建模竞赛</h3>
+            <div class="award-meta">省级一等奖 · 2023.11</div>
+            <span class="level province">省级</span>
+          </div>
+        </div>
+        <div class="card award reveal">
+          <div class="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          <div>
+            <h3>航海类奖学金 / 思铂芮奖学金</h3>
+            <div class="award-meta">航海类三等奖（2022—2023）· 思铂芮二等奖（2023—2024）</div>
+            <span class="level school">奖学金</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head reveal" style="margin:0 auto 36px; text-align:center;">
+        <span class="kicker">Contact</span>
+        <h2>联系方式</h2>
+        <p>欢迎通过以下方式与我联系，交流学术与合作。</p>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="ci-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg></div>
+            <b>邮箱</b>
+            <a href="mailto:tianxiangyu7925@163.com">tianxiangyu7925@163.com</a>
+          </div>
+          <div class="contact-item">
+            <div class="ci-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+            <b>电话</b>
+            <span>15382237925</span>
+          </div>
+          <div class="contact-item">
+            <div class="ci-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+            <b>位置</b>
+            <span>辽宁省大连市 · 大连海事大学</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 田翔宇 · 个人学术主页 &nbsp;|&nbsp; 最后更新：2026 年 8 月</p>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="返回顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+</button>
+
+<script>
+  // 滚动显现动画
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // 返回顶部
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, { passive: true });
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
